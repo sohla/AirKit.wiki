@@ -1,13 +1,6 @@
 # osc music
 
-This SuperCollider system is designed to manage, process, and visualize data from multiple OSC-enabled devices, likely motion sensors or controllers. At its core, the project creates a dynamic environment where each connected device can have its own "personality" - a set of behaviors and responses to incoming data. This allows for a flexible and extensible system that can adapt to various types of input devices and use cases.
-
-The project features a robust user interface that provides real-time visualization of device data. It includes 2D plots for various data streams and a 3D representation of device orientation. This visual feedback is crucial for understanding the state and movement of connected devices, making it particularly useful for applications in music, interactive art, or motion analysis. The UI also allows for dynamic addition and removal of devices, as well as on-the-fly reloading of device personalities.
-
-A key aspect of the project is its use of a shared "community model" (com) that allows for inter-device communication and global state management. This model, combined with the personality system, enables complex interactions between devices and opens up possibilities for creating intricate, responsive systems. Whether used for generating music based on movement, analyzing motion patterns, or creating interactive installations, this project provides a powerful foundation for exploring the intersection of physical input devices and digital systems.
-
-
-Features : 
+supercollider tool for exploring 
 - osc data input
 - input device management 
 - filtering and analysis of data
@@ -15,12 +8,40 @@ Features :
 - dynamic code reloading for fast interaction of ideas
 - community based structure (personalities and community)
 
+## research
+
+- [ ] multi-client (sclang) to server. each rpi runs client code, sends synths to remote server and patterns. need to control server and all the nodes for stuck notes. complicated?
+
+## new featues
+
+- [ ] auto connect to MAC address devices (using a configuration file) only listens for specific devices and connects them to a list of patches. Refactor : loadPersonalityList and names. Use Device model?
+- [ ] build new UI for performace 
+- [ ] test SSH into each of the devices for remote control
+- [ ] fade In/Out of patterns
+- [ ] hard code mappings from devices to rpi (using MAC address) only responds to specfic device. If a new device is needed, need to change the score first and then reload it.
+- [ ] ordered list of scores 
+- [ ] score has device :
+    - MAC address
+    - name
+    - list of patches
+    - 
+
+
+
 
 ## wip
 
-- [ ] add sampler to sounds, how to manage shared buffers
-- [ ] add AirWare data to model data, explore how to use
-- [ ] refactor of model data : device data and personality data
+- [x] add sampler to sounds
+- [x] add AirWare data to model data, explore how to use
+
+- [ ] fix sync bug : some synths will not load
+- [ ] remove all unneeded code 
+- [ ] simplify 3d drawing
+- [ ] use of Ndef 
+- [ ] how to manage shared buffers : cause of buffer bug
+- [ ] refactor of model data : device data and personality data : move data over to ControlBus or Buffers
+
+
 
 
 
